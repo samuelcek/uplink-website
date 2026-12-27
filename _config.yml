@@ -1,0 +1,3 @@
+# Súbory, ktoré GitHub Pages nemá zverejniť
+exclude:
+  - CLAUDE.md
