@@ -160,24 +160,6 @@
     });
   }
 
-  function renderActivities(data) {
-    var box = document.getElementById("activity-list");
-    var done = data.activities.filter(function (a) { return a.published; });
-    if (!box || !done.length) return;
-    done.forEach(function (a) {
-      box.appendChild(el("article", { "class": "card" }, [
-        rows([
-          [{ sk: "Dátum", en: "Date" }, a.date], [{ sk: "Miesto", en: "Place" }, a.place],
-          [{ sk: "Úloha UpLinku", en: "UpLink’s role" }, a.role], [{ sk: "Podnet od mladých", en: "Prompted by" }, a.impulse],
-          [{ sk: "Výstup", en: "Output" }, a.output], [{ sk: "Zmena po pripomienke", en: "Changed after feedback" }, a.change],
-          [{ sk: "Ako je to dnes", en: "Where it stands" }, a.status]
-        ]),
-        a.reportUrl ? el("p", { "class": "actions" }, el("a", { "class": "more", href: a.reportUrl }, bi({ sk: "Prečítať report", en: "Read the report" }))) : null
-      ]));
-    });
-    document.getElementById("vyskusali").hidden = false;
-  }
-
   /* ---------- menu, kopírovanie, animácie ---------- */
   function menu() {
     var head = document.querySelector("header"), btn = document.querySelector(".menu-btn");
@@ -211,7 +193,6 @@
     if (data) {
       state = renderOpportunities(data);
       renderProjects(data);
-      renderActivities(data);
       /* uzávierka platí aj na otvorenej stránke, bez nového zostavenia */
       setInterval(function () {
         var now = nowBratislava();

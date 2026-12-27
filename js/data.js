@@ -52,18 +52,5 @@ window.UL_DATA = {
       outputUrl: "",
       reportUrl: "/completed-projects/white-rainbow/"
     }
-  ],
-
-  /* Sekcia „Čo sme vyskúšali“ sa ukáže až po pridaní prvého záznamu s published: true.
-     Príklad (hodnoty sú len ukážka štruktúry, nekopírujte ich na web):
-     {
-       published: false,
-       date: {sk: "", en: ""}, place: {sk: "", en: ""}, role: {sk: "", en: ""},
-       impulse: {sk: "", en: ""},   podnet od mladých
-       output:  {sk: "", en: ""},   ukážka výstupu
-       change:  {sk: "", en: ""},   čo sa zmenilo po pripomienke
-       status:  {sk: "", en: ""},   stav po niekoľkých týždňoch
-       reportUrl: ""
-     } */
-  activities: []
+  ]
 };
