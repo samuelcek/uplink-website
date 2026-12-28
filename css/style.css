@@ -243,6 +243,10 @@ footer .soclinks{margin-bottom:1.2rem}
 @media(max-width:40rem){.goals{grid-template-columns:minmax(0,1fr)}.hero-intro{padding:2.5rem 0 3rem}.who .portrait{width:7rem}.who{gap:1rem}}
 
 @media(max-width:23rem){.logo img{height:40px}.bar{gap:.5rem}}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:2.5rem}
+.strip img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
+.strip-note{margin:.7rem .4rem 0;font-size:.92rem;color:var(--muted)}
+@media(max-width:48rem){.strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}}
 .feature-media:not(.paper){width:100%;max-width:22rem;justify-self:center}
 .fig-side{max-width:28rem;justify-self:center}
 @media(max-width:48rem){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}}
