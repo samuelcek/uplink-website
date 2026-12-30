@@ -1,45 +1,13 @@
 /* Life Balance – všetky situácie, v slovenčine aj angličtine.
    Každý text je dvojica ["slovensky", "English"]. prompts = vek 13–17, 18–24, 25+.
    v = okamžitá zmena [energia, pohoda, vzťahy, ciele], later = zmena nasledujúceho dňa, echo = jej popis.
+   day = deň v týždni (0 = pondelok … 6 = nedeľa).
    links (dole) = vety, ktoré nadväzujú na skoršiu voľbu. */
 const cards=[
 
-// 1. Pondelok 07:15 – Ešte päť minút
+// 1. Pondelok 15:30 – Dve pozvania
 {
-  "time": "07:15",
-  "title": ["Ešte päť minút", "Five more minutes"],
-  "prompts": [
-    ["Prvá hodina je o ôsmej. V triednom chate pribudlo 38 správ.", "Class starts at eight. There are 38 new messages in the class chat."],
-    ["O deviatej máš seminár. Skupina ti cez noc poslala 38 správ.", "Your seminar starts at nine. Your group sent 38 messages overnight."],
-    ["Do prvej porady zostáva hodina. V pracovnom chate už čaká 38 správ.", "Your first meeting is in an hour. There are 38 messages in the work chat."]
-  ],
-  "answers": [
-    {
-      "label": ["Prejdem si správy ešte v posteli.", "Read through the messages in bed."],
-      "v": [-2, -3, 2, 6],
-      "note": ["Máš prehľad, ale ráno sa rozbehlo bez prestávky.", "You’re caught up, but your morning started without a break."],
-      "later": null,
-      "echo": []
-    },
-    {
-      "label": ["Stíšim mobil a dám si pokojné raňajky.", "Mute my phone and enjoy a quiet breakfast."],
-      "v": [5, 3, -2, -3],
-      "note": ["Pokojný štart ti sadol. Správy ešte čakajú.", "An easy start felt good. Your messages are still waiting."],
-      "later": null,
-      "echo": []
-    },
-    {
-      "label": ["Zavolám kamarátovi a cestou preberieme novinky.", "Call a friend and catch up on the way."],
-      "v": [-1, 1, 5, -4],
-      "note": ["Rozhovor vás spojil. Na plánovanie ostalo menej času.", "You connected, with less time to plan."],
-      "later": null,
-      "echo": []
-    }
-  ]
-},
-
-// 2. Pondelok 15:30 – Dve pozvania
-{
+  "day": 0,
   "time": "15:30",
   "title": ["Dve pozvania", "Two invitations"],
   "prompts": [
@@ -72,8 +40,9 @@ const cards=[
   ]
 },
 
-// 3. Pondelok 22:30 – Posledné kolo
+// 2. Pondelok 22:30 – Posledné kolo
 {
+  "day": 0,
   "time": "22:30",
   "title": ["Posledné kolo", "One last round"],
   "prompts": [
@@ -106,8 +75,9 @@ const cards=[
   ]
 },
 
-// 4. Utorok 08:10 – Voľné miesto
+// 3. Utorok 08:10 – Voľné miesto
 {
+  "day": 1,
   "time": "08:10",
   "title": ["Voľné miesto", "An empty seat"],
   "prompts": [
@@ -140,8 +110,9 @@ const cards=[
   ]
 },
 
-// 5. Utorok 16:10 – Všetko naraz
+// 4. Utorok 16:10 – Všetko naraz
 {
+  "day": 1,
   "time": "16:10",
   "title": ["Všetko naraz", "All at once"],
   "prompts": [
@@ -174,8 +145,9 @@ const cards=[
   ]
 },
 
-// 6. Utorok 20:45 – Všetci sú tam
+// 5. Utorok 20:45 – Všetci sú tam
 {
+  "day": 1,
   "time": "20:45",
   "title": ["Všetci sú tam", "Everyone’s there"],
   "prompts": [
@@ -208,8 +180,9 @@ const cards=[
   ]
 },
 
-// 7. Streda 07:40 – Obchádzka
+// 6. Streda 07:40 – Obchádzka
 {
+  "day": 2,
   "time": "07:40",
   "title": ["Obchádzka", "The long way round"],
   "prompts": [
@@ -242,8 +215,9 @@ const cards=[
   ]
 },
 
-// 8. Streda 13:15 – Bez signálu
+// 7. Streda 13:15 – Bez signálu
 {
+  "day": 2,
   "time": "13:15",
   "title": ["Bez signálu", "Out of reach"],
   "prompts": [
@@ -276,76 +250,9 @@ const cards=[
   ]
 },
 
-// 9. Streda 19:20 – Zmena plánu
+// 8. Štvrtok 16:00 – Nečakaná správa
 {
-  "time": "19:20",
-  "title": ["Zmena plánu", "Change of plans"],
-  "prompts": [
-    ["Vonku prší. Súrodenec chce hrať stolovú hru, ale zajtra odovzdávaš úlohu.", "It’s raining. Your sibling wants a board game. You have homework due tomorrow."],
-    ["Šport vonku sa ruší. Kamaráti chcú hrať karty. Zajtra máš termín eseje.", "Outdoor practice is off. Friends want to play cards. Your essay is due tomorrow."],
-    ["Pre dážď rušia beh. Niekto doma navrhol stolovú hru. Máš aj nedokončené povinnosti.", "Rain cancelled your run. Someone at home suggests a board game. Chores are waiting."]
-  ],
-  "answers": [
-    {
-      "label": ["Zahrám si s nimi.", "Play with them."],
-      "v": [-1, 3, 6, -5],
-      "note": ["Z večera máte spoločný zážitok.", "You made a memory together."],
-      "later": [0, -3, 0, -2],
-      "echo": ["Nedokončená úloha sa hlási o slovo.", "The unfinished task is back on your mind."]
-    },
-    {
-      "label": ["Dokončím povinnosti ešte dnes.", "Finish my tasks tonight."],
-      "v": [-4, -2, -3, 9],
-      "note": ["Zajtra bude menej povinností.", "Tomorrow’s list is shorter."],
-      "later": [0, 4, 0, 0],
-      "echo": ["Ráno máš chvíľu pre seba.", "You have a moment to yourself this morning."]
-    },
-    {
-      "label": ["Dám si pokojný večer s knihou.", "Spend a quiet evening reading."],
-      "v": [6, 4, -4, -5],
-      "note": ["Máš čas len pre seba. Povinnosti čakajú.", "You have time to yourself. Your tasks are waiting."],
-      "later": null,
-      "echo": []
-    }
-  ]
-},
-
-// 10. Štvrtok 08:00 – Na poslednú chvíľu
-{
-  "time": "08:00",
-  "title": ["Na poslednú chvíľu", "Last minute"],
-  "prompts": [
-    ["Chýba človek, ktorý mal dnes predstaviť triedny projekt. Oslovili teba.", "The person presenting your class project is away. You’ve been asked to step in."],
-    ["Na seminári má niekto predstaviť váš tím. Všetci sa pozrú na teba.", "Someone needs to introduce your team in class. Everyone looks at you."],
-    ["Človek, ktorý mal viesť poradu, ochorel. Tím čaká, kto ho zastúpi.", "The meeting lead is off sick. The team needs a volunteer."]
-  ],
-  "answers": [
-    {
-      "label": ["Skúsim to aj bez prípravy.", "Give it a go without rehearsing."],
-      "v": [-3, -4, 4, 8],
-      "note": ["Máš za sebou novú skúsenosť. Aj trochu trémy.", "You tried something new and felt the nerves."],
-      "later": null,
-      "echo": []
-    },
-    {
-      "label": ["Rozdelím si vystúpenie s niekým ďalším.", "Share the speaking with someone else."],
-      "v": [-3, 1, 6, 1],
-      "note": ["Dohoda chvíľu trvala, na úlohu ste však dvaja.", "Coordinating took time, but you shared the load."],
-      "later": null,
-      "echo": []
-    },
-    {
-      "label": ["Ponúknem poznámky a nechám hovoriť iných.", "Offer my notes and let someone else speak."],
-      "v": [4, 3, -2, -3],
-      "note": ["Ušetríš sily. Príležitosť hovoriť dostal niekto iný.", "You saved energy. Someone else got to speak."],
-      "later": null,
-      "echo": []
-    }
-  ]
-},
-
-// 11. Štvrtok 16:00 – Nečakaná správa
-{
+  "day": 3,
   "time": "16:00",
   "title": ["Nečakaná správa", "An unexpected text"],
   "prompts": [
@@ -378,8 +285,9 @@ const cards=[
   ]
 },
 
-// 12. Štvrtok 21:10 – Ticho alebo ruch
+// 9. Štvrtok 21:10 – Ticho alebo ruch
 {
+  "day": 3,
   "time": "21:10",
   "title": ["Ticho alebo ruch", "Quiet or company"],
   "prompts": [
@@ -412,42 +320,9 @@ const cards=[
   ]
 },
 
-// 13. Piatok 08:15 – Koniec týždňa na dohľad
+// 10. Piatok 15:45 – Kam pôjdeme?
 {
-  "time": "08:15",
-  "title": ["Koniec týždňa na dohľad", "The weekend in sight"],
-  "prompts": [
-    ["Pred vyučovaním máš dvadsať minút. Na stole je zošit, pri okne sa smejú spolužiaci.", "Twenty minutes until class. Your notebook is open and classmates are laughing by the window."],
-    ["Pred prednáškou máš chvíľu. Čaká ťa zoznam úloh aj kamaráti na chodbe.", "Before the lecture you have a spare moment, a to-do list and friends in the hallway."],
-    ["Pred prácou máš chvíľu v kaviarni. Pri vedľajšom stole sedia známi. Plán dňa je prázdny.", "You have a moment at a café before work. Friends are nearby and your day is unplanned."]
-  ],
-  "answers": [
-    {
-      "label": ["Naplánujem si tri priority.", "Plan my top three priorities."],
-      "v": [-2, 1, -4, 7],
-      "note": ["Vieš, čím začať. Stretnutie sa nekonalo.", "You know where to start. You missed a chat."],
-      "later": null,
-      "echo": []
-    },
-    {
-      "label": ["Pridám sa k rozhovoru.", "Join the conversation."],
-      "v": [-2, 2, 5, -4],
-      "note": ["Ráno je veselšie. Priority počkajú.", "A brighter morning. Priorities can wait."],
-      "later": null,
-      "echo": []
-    },
-    {
-      "label": ["Na chvíľu zavriem oči a oddýchnem si.", "Close my eyes and take a break."],
-      "v": [6, 2, -3, -3],
-      "note": ["Pokojný začiatok ti dodal energiu.", "A quiet start restored some energy."],
-      "later": null,
-      "echo": []
-    }
-  ]
-},
-
-// 14. Piatok 15:45 – Kam pôjdeme?
-{
+  "day": 4,
   "time": "15:45",
   "title": ["Kam pôjdeme?", "Where should we go?"],
   "prompts": [
@@ -480,8 +355,9 @@ const cards=[
   ]
 },
 
-// 15. Piatok 21:30 – Ešte jedno video
+// 11. Piatok 21:30 – Ešte jedno video
 {
+  "day": 4,
   "time": "21:30",
   "title": ["Ešte jedno video", "One more video"],
   "prompts": [
@@ -514,42 +390,9 @@ const cards=[
   ]
 },
 
-// 16. Sobota 09:30 – Ruka navyše
+// 12. Sobota 14:00 – Za mesto
 {
-  "time": "09:30",
-  "title": ["Ruka navyše", "An extra pair of hands"],
-  "prompts": [
-    ["Doma triedite staré veci. Súrodenec navrhuje pri tom púšťať hudbu.", "You’re sorting old things at home. A sibling suggests putting on music."],
-    ["Na brigáde treba pripraviť priestor pre hostí. Nový kolega potrebuje pomoc.", "Your shift involves preparing a space for guests. A new teammate needs help."],
-    ["Pri sťahovaní treba rozdeliť úlohy. Známy by radšej robil niečo vo dvojici.", "You’re helping friends move. Someone would rather work in pairs."]
-  ],
-  "answers": [
-    {
-      "label": ["Vezmem si samostatnú úlohu a dokončím ju.", "Take a task and finish it alone."],
-      "v": [-3, 1, -3, 8],
-      "note": ["Tvoja časť je hotová, ostatní pracujú ďalej.", "Your part is done. Others are still working."],
-      "later": null,
-      "echo": []
-    },
-    {
-      "label": ["Spojím sa s niekým a pôjdeme jeho tempom.", "Pair up and work at their pace."],
-      "v": [-2, 2, 7, -4],
-      "note": ["Lepšie sa poznáte, ale časť práce počká.", "You know each other better. Some work will wait."],
-      "later": null,
-      "echo": []
-    },
-    {
-      "label": ["Spíšem jednoduchý plán a dohodnem prestávky.", "Make a simple plan with breaks."],
-      "v": [3, -4, 1, 4],
-      "note": ["Máte kedy vydýchnuť. Dohoda zabrala pozornosť.", "There’s time to breathe. Organising took focus."],
-      "later": null,
-      "echo": []
-    }
-  ]
-},
-
-// 17. Sobota 14:00 – Za mesto
-{
+  "day": 5,
   "time": "14:00",
   "title": ["Za mesto", "Out of town"],
   "prompts": [
@@ -582,8 +425,9 @@ const cards=[
   ]
 },
 
-// 18. Sobota 20:10 – Fotka pre všetkých?
+// 13. Sobota 20:10 – Fotka pre všetkých?
 {
+  "day": 5,
   "time": "20:10",
   "title": ["Fotka pre všetkých?", "A photo for everyone?"],
   "prompts": [
@@ -616,42 +460,9 @@ const cards=[
   ]
 },
 
-// 19. Nedeľa 09:00 – Pomalé ráno
+// 14. Nedeľa 15:00 – Tvoj nápad
 {
-  "time": "09:00",
-  "title": ["Pomalé ráno", "A slow morning"],
-  "prompts": [
-    ["Na pondelok máš čítanie. Doma sa práve chystajú spoločné raňajky.", "You have reading due Monday. Breakfast is almost ready at home."],
-    ["Zajtra začína nový predmet. Z internátu ťa volajú na spoločné raňajky.", "A new course starts tomorrow. Friends from your dorm invite you to breakfast."],
-    ["Pred novým pracovným týždňom potrebuješ vybaviť pár vecí. Blízki ťa volajú na raňajky.", "There are errands before a new work week. Loved ones invite you to breakfast."]
-  ],
-  "answers": [
-    {
-      "label": ["Zostanem ešte chvíľu v posteli.", "Stay in bed a bit longer."],
-      "v": [7, 2, -4, -4],
-      "note": ["Dopraješ si oddych. Deň bude kratší.", "You get a break and a shorter day."],
-      "later": null,
-      "echo": []
-    },
-    {
-      "label": ["Pôjdem na dlhé spoločné raňajky.", "Join a long breakfast."],
-      "v": [1, 2, 5, -6],
-      "note": ["Je čas aj na dlhší rozhovor. Úlohy počkajú.", "There’s time for a real conversation. Tasks can wait."],
-      "later": null,
-      "echo": []
-    },
-    {
-      "label": ["Najprv vybavím to najdôležitejšie.", "Do the most important thing first."],
-      "v": [-2, 1, -4, 8],
-      "note": ["Máš náskok, ale raňajky už končia.", "You’re ahead, but breakfast is almost over."],
-      "later": null,
-      "echo": []
-    }
-  ]
-},
-
-// 20. Nedeľa 15:00 – Tvoj nápad
-{
+  "day": 6,
   "time": "15:00",
   "title": ["Tvoj nápad", "Your idea"],
   "prompts": [
@@ -684,8 +495,9 @@ const cards=[
   ]
 },
 
-// 21. Nedeľa 20:30 – Posledná hodina
+// 15. Nedeľa 20:30 – Posledná hodina
 {
+  "day": 6,
   "time": "20:30",
   "title": ["Posledná hodina", "The final hour"],
   "prompts": [
@@ -721,19 +533,19 @@ const cards=[
 
 // kľúč = poradie situácie od 0; hodnota = [od ktorej situácie závisí, [text pre voľbu A, B, C]]
 const links={
- 2:[1,[
+ 1:[0,[
  ['Po basketbale ti zostalo na prípravu menej času.','Basketball left you less time to prepare.'],
  ['Pri spoločnej príprave ste našli slabé miesto.','Your study partner helped spot a gap.'],
  ['Veľká časť práce je za tebou.','Most of the work is behind you.']]],
- 5:[3,[
+ 4:[2,[
  ['Na fotke spoznávaš aj človeka z ranného rozhovoru.','You recognise the person you spoke to this morning in a photo.'],
  ['Na obede sa o týchto plánoch nikto nezmienil.','Nobody mentioned these plans at lunch.'],
  ['Dnes sa ti ešte nepodarilo porozprávať s ostatnými.','You haven’t had much time to chat today.']]],
- 11:[10,[
+ 8:[7,[
  ['Po dlhom telefonáte ti zostalo menej času pre seba.','The long phone call left you less time to yourself.'],
  ['Dohodnutý večerný hovor sa práve skončil.','The call you arranged for tonight has just ended.'],
  ['Na tvoju hlasovú správu prišlo krátke poďakovanie.','You got a quick thank-you for your voice note.']]],
- 19:[13,[
+ 13:[9,[
  ['V piatok sa podarilo stretnúť zadarmo. Čo z toho sa hodí aj dnes?','Friday’s free meet-up worked out. What could you reuse today?'],
  ['Piatková prechádzka fungovala aj bez peňazí.','Friday’s walk worked without spending anything.'],
  ['V piatok sa celá skupina nestretla. Dnes to môže byť inak.','On Friday the group couldn’t all meet. Today could be different.']]]

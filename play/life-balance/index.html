@@ -1,8 +1,8 @@
 <!doctype html><html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Life Balance · UpLink Play</title>
-<meta name="description" content="Vzdelávacia hra UpLink Play: sedem dní, 21 rozhodnutí a ich vplyv na energiu, pohodu, vzťahy a ciele. Od 13 rokov.">
+<meta name="description" content="Vzdelávacia hra UpLink Play: sedem dní, 15 rozhodnutí a ich vplyv na energiu, pohodu, vzťahy a ciele. Od 13 rokov.">
 <link rel="canonical" href="https://uplinkslovakia.eu/play/life-balance/">
 <meta property="og:type" content="website"><meta property="og:title" content="Life Balance · UpLink Play">
-<meta property="og:description" content="Vzdelávacia hra UpLink Play: sedem dní, 21 rozhodnutí a ich vplyv na energiu, pohodu, vzťahy a ciele. Od 13 rokov."><meta property="og:url" content="https://uplinkslovakia.eu/play/life-balance/">
+<meta property="og:description" content="Vzdelávacia hra UpLink Play: sedem dní, 15 rozhodnutí a ich vplyv na energiu, pohodu, vzťahy a ciele. Od 13 rokov."><meta property="og:url" content="https://uplinkslovakia.eu/play/life-balance/">
 <meta property="og:image" content="https://uplinkslovakia.eu/images/play/life-balance.webp">
 <link rel="icon" href="/images/favicon.png">
 <style>
@@ -137,16 +137,17 @@ function meters(s,old=s){
  return '<div class="sidebar card"><div class="tag">'+L('Tvoja rovnováha','Your balance')+'</div><div class="sidegrid">'+s.map((v,k)=>'<div class="meter" style="--c:'+colors[k]+'"><div class="stat">'+icon(k)+names[lang][k]+'<b>'+v+'</b></div><div class="bar" role="meter" aria-label="'+names[lang][k]+'" aria-valuenow="'+v+'" aria-valuemin="0" aria-valuemax="100"><div style="--before:'+old[k]+'%;width:'+v+'%"></div></div></div>').join('')+'</div></div>'
 }
 function home(){
- return '<section class="home"><div class="eyebrow">'+L('7 dní  ·  21 rozhodnutí','7 days  ·  21 decisions')+'</div><h1>Life <b>Balance</b></h1><p class="sub">'+L('Jeden týždeň, štyri oblasti života. Ako si rozdelíš čas medzi seba, ľudí a svoje ciele?','One week, four parts of life. How will you make time for yourself, your people and your goals?')+'</p><div class="card pick"><h3 id="ageHead">'+L('Vyber si vekovú skupinu','Choose your age group')+'</h3><div class="ages" role="group" aria-labelledby="ageHead">'+bands.map((a,i)=>'<button data-do="age'+i+'" aria-pressed="'+(i===age)+'">'+a+'</button>').join('')+'</div><button class="cta" data-do="start" '+(age<0?'disabled':'')+'>'+L('Začať hru','Start playing')+icon(4)+'</button><div class="meta">'+icon(5,16)+'5–8 min<i></i>'+L('Bez registrácie','No sign-up')+'<i></i>'+L('Hráš anonymne','Anonymous play')+'</div></div></section>'
+ return '<section class="home"><div class="eyebrow">'+L('7 dní  ·  15 rozhodnutí','7 days  ·  15 decisions')+'</div><h1>Life <b>Balance</b></h1><p class="sub">'+L('Jeden týždeň, štyri oblasti života. Ako si rozdelíš čas medzi seba, ľudí a svoje ciele?','One week, four parts of life. How will you make time for yourself, your people and your goals?')+'</p><div class="card pick"><h3 id="ageHead">'+L('Vyber si vekovú skupinu','Choose your age group')+'</h3><div class="ages" role="group" aria-labelledby="ageHead">'+bands.map((a,i)=>'<button data-do="age'+i+'" aria-pressed="'+(i===age)+'">'+a+'</button>').join('')+'</div><button class="cta" data-do="start" '+(age<0?'disabled':'')+'>'+L('Začať hru','Start playing')+icon(4)+'</button><div class="meta">'+icon(5,16)+'4–6 min<i></i>'+L('Bez registrácie','No sign-up')+'<i></i>'+L('Hráš anonymne','Anonymous play')+'</div></div></section>'
 }
 function callback(i) {
  const item=links[i]
  return item?item[1][picks[item[0]]][lang]:''
 }
 function play(){
- const done=phase==='feedback',i=picks.length-(done?1:0),c=cards[i],day=Math.floor(i/3),slot=i%3
+ const done=phase==='feedback',i=picks.length-(done?1:0),c=cards[i],day=c.day,final=i===cards.length-1,dayEnd=final||cards[i+1].day!==day
  const {score,log,pending}=replay(picks),last=log.at(-1),s=(!done&&pending)?score.map((v,k)=>clip(v+pending[k])):score
- document.body.dataset.light=slot
+ const hour=Number(c.time.slice(0,2))
+ document.body.dataset.light=hour<12?0:hour<19?1:2
  let body=row('<div class="tag">'+days[lang][day]+' · '+L('Deň ','Day ')+(day+1)+'/7</div>','<div class="clock">'+icon(5,17)+' '+c.time+'</div>')+
  '<div class="steps" aria-hidden="true">'+days[lang].map((x,j)=>'<i class="'+(j<day?'on':j===day?'now':'')+'"></i>').join('')+'</div>'
  if(!done){
@@ -155,10 +156,10 @@ function play(){
   body+='<h2>'+c.title[lang]+'</h2><p class="question">'+c.prompts[age][lang]+'</p>'+c.answers.map((a,j)=>act('pick'+j,'<span>'+'ABC'[j]+'</span>'+a.label[lang]+icon(8,18),'answer')).join('')
  }else{
   body+='<h2>'+c.title[lang]+'</h2><p class="tip">'+icon(7)+' '+last.a.label[lang]+'</p><p class="review">'+last.a.note[lang]+'</p><div class="changes">'+score.map((v,k)=>[v-last.before[k],k]).filter(([v])=>v).map(([v,k])=>'<span class="'+(v<0?'neg':'')+'">'+names[lang][k]+' '+sign(v)+'</span>').join('')+'</div>'
-  if(slot===2)body+='<div class="daydone">'+icon(7,18)+L('Deň za tebou','Day complete')+' · '+(day+1)+'/7</div>'
-  body+=act('next',(i===20?L('Pozrieť výsledok','See results'):slot===2?L('Ďalší deň','Next day'):L('Pokračovať','Continue'))+icon(4))
+  if(dayEnd)body+='<div class="daydone">'+icon(7,18)+L('Deň za tebou','Day complete')+' · '+(day+1)+'/7</div>'
+  body+=act('next',(final?L('Pozrieť výsledok','See results'):dayEnd?L('Ďalší deň','Next day'):L('Pokračovať','Continue'))+icon(4))
  }
- return '<div class="board">'+meters(s,done?last.before:score)+'<section class="card maincard">'+body+'<div class="foot"><small>'+L('Rozhodnutie ','Decision ')+(i+1)+' / 21</small>'+act('reset',L('Odznova','Restart'),'small')+'</div></section></div>'
+ return '<div class="board">'+meters(s,done?last.before:score)+'<section class="card maincard">'+body+'<div class="foot"><small>'+L('Rozhodnutie ','Decision ')+(i+1)+' / '+cards.length+'</small>'+act('reset',L('Odznova','Restart'),'small')+'</div></section></div>'
 }
 const sign=x=>x>0?'+'+x:String(x)
 function result(){
@@ -171,16 +172,16 @@ function result(){
  let low=rank[0],high=rank[3]
  const loss=log.map((x,i)=>[x.after[low]-x.before[low]+(x.a.later?.[low]||0),i]).sort((a,b)=>a[0]-b[0])[0],i=loss[1]
  let key=loss[0]<0?L('Čo by si skúsil inak?','What might you try differently?'):''
- let chosen=key?days[lang][Math.floor(i/3)]+' · '+cards[i].time+' — '+log[i].a.label[lang]+' '+L('Pri ďalšej hre skús inú možnosť a sleduj oblasť „','Next time, try a different option and watch “')+names[lang][low]+(lang?'”.':'“.'):''
+ let chosen=key?days[lang][cards[i].day]+' · '+cards[i].time+' — '+log[i].a.label[lang]+' '+L('Pri ďalšej hre skús inú možnosť a sleduj oblasť „','Next time, try a different option and watch “')+names[lang][low]+(lang?'”.':'“.'):''
  const title=titles[lang][o],desc=about[lang][o],tips=rank.slice(0,2).map(k=>[names[lang][k],advice[lang][k]])
  const win=log.map((x,i)=>[x.after[high]-x.before[high],i]).sort((a,b)=>b[0]-a[0])[0]
  if(win[0]>0)tips.push([L('Čo si ponechať','What to keep'),L('Spomeň si na voľbu','Think back to this choice')+(lang?' “':' „')+log[win[1]].a.label[lang]+(lang?'” ':'“ ')+L('Kde sa dá niečo podobné zopakovať?','Where could you do something similar again?')])
  else tips.push([L('Malý pokus','A small experiment'),L('Zopakuj týždeň s jednou zmenou v prvý deň.','Replay the week with one change on day one.')])
  const disclaimer=L('Výsledok opisuje tvoje voľby v hre. Neslúži na posúdenie zdravotného stavu ani osobnosti.','This result describes in-game choices only. It does not assess health or personality.')
  const summary=['UpLink Play · Life Balance',title,desc,...s.map((v,k)=>names[lang][k]+' '+v+'/100'),chosen,...tips.map(t=>t.join(' — ')),disclaimer].join('\n\n')
- return '<section class="result card"><div class="tag">'+icon(7)+' '+L('Týždeň je za tebou','Week complete')+' · 21 / 21</div><h2>'+title+'</h2><p>'+desc+'</p>'+meters(s).replace('sidegrid','grid')+
+ return '<section class="result card"><div class="tag">'+icon(7)+' '+L('Týždeň je za tebou','Week complete')+' · '+cards.length+' / '+cards.length+'</div><h2>'+title+'</h2><p>'+desc+'</p>'+meters(s).replace('sidegrid','grid')+
  (key?'<div class="echo"><strong>'+key+'</strong><br>'+chosen+'</div>':'')+'<h3 class="sp">'+L('Tri tipy na ďalší týždeň','Three ideas for next week')+'</h3>'+tips.map(t=>'<div class="tip"><strong>'+t[0]+'</strong>'+t[1]+'</div>').join('')+
- '<details><summary>'+L('Denník rozhodnutí','Decision journal')+'</summary>'+log.map(({a},i)=>'<p><b>'+days[lang][Math.floor(i/3)]+' · '+cards[i].time+'</b><br>'+a.label[lang]+' '+a.note[lang]+' '+(a.echo[lang]||'')+'</p>').join('')+'</details><p class="muted sp">'+disclaimer+'</p>'+row('<a class="small" download="Life-Balance.txt" href="data:text/plain;charset=utf-8,'+encodeURIComponent(summary)+'">'+L('Uložiť výsledok (.txt)','Save results (.txt)')+'</a>',act('replay',L('Hrať znova','Play again')+icon(4)))+'</section>'
+ '<details><summary>'+L('Denník rozhodnutí','Decision journal')+'</summary>'+log.map(({a},i)=>'<p><b>'+days[lang][cards[i].day]+' · '+cards[i].time+'</b><br>'+a.label[lang]+' '+a.note[lang]+' '+(a.echo[lang]||'')+'</p>').join('')+'</details><p class="muted sp">'+disclaimer+'</p>'+row('<a class="small" download="Life-Balance.txt" href="data:text/plain;charset=utf-8,'+encodeURIComponent(summary)+'">'+L('Uložiť výsledok (.txt)','Save results (.txt)')+'</a>',act('replay',L('Hrať znova','Play again')+icon(4)))+'</section>'
 }
 function render(move=true){
  document.documentElement.lang=L('sk','en')
@@ -197,7 +198,7 @@ function render(move=true){
 function announce(){
  let t=''
  if(phase==='feedback'){const x=replay(picks).log.at(-1);t=L('Zmena bodov: ','Points changed: ')+x.after.map((v,k)=>v!==x.before[k]?names[lang][k]+' '+sign(v-x.before[k]):'').filter(Boolean).join(', ')}
- else if(phase==='choice'){const i=picks.length,x=replay(picks);t=days[lang][Math.floor(i/3)]+', '+cards[i].time+'. '+cards[i].title[lang];
+ else if(phase==='choice'){const i=picks.length,x=replay(picks);t=days[lang][cards[i].day]+', '+cards[i].time+'. '+cards[i].title[lang];
   if(x.pending)t+='. '+L('Zo včerajška: ','From last night: ')+x.pending.map((v,k)=>v?names[lang][k]+' '+sign(v):'').filter(Boolean).join(', ')}
  else if(phase==='result'){const sc=replay(picks).score;t=L('Týždeň je za tebou. ','Week complete. ')+sc.map((v,k)=>names[lang][k]+' '+v).join(', ')}
  $('live').textContent='';setTimeout(()=>$('live').textContent=t,150)
@@ -208,7 +209,7 @@ function leaveDialog(){
 }
 $('back').addEventListener('click',e=>{if(phase==='choice'||phase==='feedback'){e.preventDefault();leaveDialog()}})
 function openDialog(reset){
- modal.innerHTML='<h3 id="dt">'+(reset?L('Začať odznova?','Start over?'):L('Ako hrať','How to play'))+'</h3><p>'+(reset?L('Tvoje doterajšie voľby sa vymažú.','Your current choices will be cleared.'):L('Vyber si vekovú skupinu. Každý deň ťa čakajú tri situácie. Vyber jednu možnosť a sleduj, čo sa zmenilo. Niektoré voľby sa prejavia až na ďalší deň.','Choose an age group. Face three situations each day. Pick one option and see what changes. Some effects only show up the next day.'))+'</p>'+
+ modal.innerHTML='<h3 id="dt">'+(reset?L('Začať odznova?','Start over?'):L('Ako hrať','How to play'))+'</h3><p>'+(reset?L('Tvoje doterajšie voľby sa vymažú.','Your current choices will be cleared.'):L('Vyber si vekovú skupinu. Každý deň ťa čakajú dve alebo tri situácie. Vyber jednu možnosť a sleduj, čo sa zmenilo. Niektoré voľby sa prejavia až na ďalší deň.','Choose an age group. Face two or three situations each day. Pick one option and see what changes. Some effects only show up the next day.'))+'</p>'+
  (reset?'':'<p>'+L('Každá oblasť začína na 55 zo 100 bodov. Skús skončiť so všetkými aspoň na 60 a rozdielom najviac 23 bodov. Hru vždy dohráš.','Each area starts at 55 out of 100. Try to finish with all four at 60 or above and no more than 23 points apart. You can always finish.')+'</p><p class="muted">'+L('Body sú vymyslené pre túto hru. Toto nie je psychologický test. Voľby zostávajú v pamäti stránky a pri obnovení sa vymažú.','Points are fictional game mechanics. This is not a psychological test. Choices stay in page memory and clear on reload.')+'</p>')+
  act('close',reset?L('Pokračovať v hre','Keep playing'):L('Rozumiem','Got it'))+(reset?act('replay',L('Vymazať a začať znova','Clear and restart'),'small'):'')
  modal.showModal()
@@ -227,7 +228,7 @@ document.addEventListener('click',e=>{
  if(cmd.startsWith('age')){age=Number(cmd.at(-1));render(false);root.querySelector('[data-do="'+cmd+'"]').focus({preventScroll:true});return}
  if(cmd==='start'&&age>=0)phase='choice'
  else if(cmd.startsWith('pick')&&phase==='choice'){picks.push(Number(cmd.at(-1)));phase='feedback'}
- else if(cmd==='next'&&phase==='feedback'){phase=picks.length===21?'result':'choice'}
+ else if(cmd==='next'&&phase==='feedback'){phase=picks.length===cards.length?'result':'choice'}
  else if(cmd==='replay'){modal.close();age=-1;picks=[];phase='home';document.querySelectorAll('.confetti').forEach(el=>el.remove())}
  else return
  render()
